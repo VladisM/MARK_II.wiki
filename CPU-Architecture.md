@@ -10,15 +10,15 @@ Register name | Purpose            |Register name | Purpose
 **R6**        | 32b GPR            |**R14**       | Program counter
 **R7**        | 32b GPR            |**R15**       | Stack pointer
 
-Zero register is one of special registers, it always contain zero. You can write there whatever you want, but always read zero. 
-
-Program counter (PC) and Stack pointer (SP) are implemented like any others registers but they are holding actual address in program and actual address of top of stack.
+GPR mean general purpose register, these registers are 32bit wide. Zero register is one of special registers, it always contain zero. You can write there whatever you want, but always read zero. Program counter (PC) and Stack pointer (SP) are implemented like any others registers but they are holding actual address in program and actual address of top of stack.
 
 There is no limitation in register usage in instructions. Every instruction can work with every register include PC and SP. There is no register windows, banks or something like that.
 
 # Memory space
 
-CPU can address 2^20 words, each 32bit wide. There is only two instruction which can do something with memory (LD and ST). 
+CPU can address up to 2^20 words, whole memory space is linear. Everything is in one memory space, there is nothing like IO space, program space, data space. MARK II CPU following Von Neumann scheme, so program and also data is in one space. Peripherals and IO devices should be mapped there too. 
+
+There are two instruction for working with memory. One is LD for reading from memory, and second is ST for writing into memory. Both instruction using absolute addressing, with address is stored in instruction code.
 
 # Stack
 
@@ -28,27 +28,27 @@ Stack is used for storing returning address when calling subroutines or interrup
 
 Instruction              | Explanation
 -------------------------|---------------------
-**MOV RA RB** | move reg RB into RA
-**MVIL RA cons16** | RA = (RA and x"FFFF0000") or cons16  
-**RET** | return from subrutine
-**ADD RA RB** | RA = RA + RB
-**SUB RA RB** | RA = RA - RB 
-**OR RA RB** | RA = RA | RB
-**AND RA RB** | RA = RA & RB
-**NOT RA** | RA = ~RA
-**XOR RA RB** | RA = RA ^ RB
-**ROL RA** | RA = RA << 1
-**ROR RA** | RA = RA >> 1
-**INC RA** | RA = ++RA
-**DEC RA** | RA = --RA
-**MVIH RA cons16** | RA = (RA and x"0000FFFF") or (cons16 << 16)  
-**RETI** | returnfrom interrupt
-**CALL addr20** | call subroutine at addr20, store PC at stack
-**LD RA addr20** | RA = mem[addr20]
-**ST RA addr20** | mem[addr20] = RA
-**BEQ RA RB addr20** | if RA == RB then PC = addr20
-**BNE RA RB addr20** | if RA != RB then PC = addr20
-**BLT RA RB addr20** | if RA < RB then PC = addr20
-**BLTU RA RB addr20** | if RA < RB then PC = addr20 (comparing unsigned)
-**BGE RA RB addr20** | if RA >= RB then PC = addr20
-**BGEU RA RB addr20** | if RA >= RB then PC = addr20 (comparing unsigned)
+**MOV RA RB**            | move reg RB into RA
+**MVIL RA cons16**       | RA = (RA and x"FFFF0000") or cons16  
+**RET**                  | return from subrutine
+**ADD RA RB**            | RA = RA + RB
+**SUB RA RB**            | RA = RA - RB 
+**OR RA RB**             | RA = RA | RB
+**AND RA RB**            | RA = RA & RB
+**NOT RA**               | RA = ~RA
+**XOR RA RB**            | RA = RA ^ RB
+**ROL RA**               | RA = RA << 1
+**ROR RA**               | RA = RA >> 1
+**INC RA**               | RA = ++RA
+**DEC RA**               | RA = --RA
+**MVIH RA cons16**       | RA = (RA and x"0000FFFF") or (cons16 << 16)  
+**RETI**                 | return from interrupt
+**CALL addr20**          | call subroutine at addr20, store PC at stack
+**LD RA addr20**         | RA = mem[addr20]
+**ST RA addr20**         | mem[addr20] = RA
+**BEQ RA RB addr20**     | if RA == RB then PC = addr20
+**BNE RA RB addr20**     | if RA != RB then PC = addr20
+**BLT RA RB addr20**     | if RA < RB then PC = addr20
+**BLTU RA RB addr20**    | if RA < RB then PC = addr20 (comparing unsigned)
+**BGE RA RB addr20**     | if RA >= RB then PC = addr20
+**BGEU RA RB addr20**    | if RA >= RB then PC = addr20 (comparing unsigned)
