@@ -11,19 +11,34 @@ Register name | Purpose        |Register name | Purpose
 **R6**        | 32b GPR        |**R14**       | Program counter
 **R7**        | 32b GPR        |**R15**       | Stack pointer
 
-GPR mean general purpose register, these registers are 32bit wide. Zero register is one of special registers, it always contain zero. You can write there whatever you want, but always read zero. Program counter (PC) and Stack pointer (SP) are implemented like any others registers but they are holding actual address in program and actual address of top of stack.
+GPR mean general purpose register, these registers are 32bit wide.
+Zero register is one of special registers, it always contain zero.
+You can write there whatever you want, but always read zero. Program
+counter (PC) and Stack pointer (SP) are implemented like any others
+registers but they are holding actual address in program and actual
+address of top of stack.
 
-There is no limitation in register usage in instructions. Every instruction can work with every register include PC and SP. There is no register windows, banks or something like that.
+There is no limitation in register usage in instructions. Every
+instruction can work with every register include PC and SP. There is
+no register windows, banks or something like that.
 
 # Memory space
 
-CPU can address up to 2^20 words, whole memory space is linear. Everything is in one memory space, there is nothing like IO space, program space, data space. MARK II CPU following Von Neumann scheme, so program and also data is in one space. Peripherals and IO devices should be mapped there too. 
+CPU can address up to 2^20 words, whole memory space is linear.
+Everything is in one memory space, there is nothing like IO space,
+program space, data space. MARK II CPU following Von Neumann scheme,
+so program and also data is in one space. Peripherals and IO devices
+should be mapped there too. 
 
-There are two instruction for working with memory. One is LD for reading from memory, and second is ST for writing into memory. Both instruction using absolute addressing, with address is stored in instruction code.
+There are two instruction for working with memory. One is LD for reading
+from memory, and second is ST for writing into memory. Both instruction
+using absolute addressing, with address is stored in instruction code.
 
 # Stack
 
-Stack is used for storing returning address when calling subroutines or interrupts. It grow from up to down. So, you should set SP at end of ram. Currently there is no support for data operation with stack. 
+Stack is used for storing returning address when calling subroutines or
+interrupts. It grow from up to down. So, you should set SP at end of
+ram. Currently there is no support for data operation with stack. 
 
 # Instruction set architecture
 

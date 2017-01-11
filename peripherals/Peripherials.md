@@ -1,5 +1,3 @@
-**MARK II Peripherals are under hard development, see sources code for actual informations.**
-
 # ROM
 Simple memory for program store. CPU can read program from this but
 it is not able to write data there. Program is stored in ".mif" memory
