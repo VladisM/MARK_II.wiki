@@ -1,9 +1,9 @@
-# CPU architecture
+# [CPU architecture](https://github.com/VladisM/MARK_II-SoC/wiki/CPU-Architecture)
 * Registers
 * Instruction set
 * Memory space
 
-# Peripherals
+# [Peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Peripherals)
 * ROM
 * RAM
 * GPIO
