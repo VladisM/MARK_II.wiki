@@ -7,9 +7,9 @@
 * [Interrupts](https://github.com/VladisM/MARK_II-SoC/wiki/Interrupts)
 
 ### [Peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Peripherials)
-* ROM
-* RAM
-* GPIO
+* [ROM](https://github.com/VladisM/MARK_II-SoC/wiki/ROM)
+* [RAM](https://github.com/VladisM/MARK_II-SoC/wiki/RAM)
+* [GPIO](https://github.com/VladisM/MARK_II-SoC/wiki/GPIO)
 * UART
 * Interrupt driver
 * PWM generator
