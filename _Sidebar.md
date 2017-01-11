@@ -1,10 +1,12 @@
-# [CPU architecture](/VladisM/MARK_II-SoC/wiki/cpu_architecture/CPU-Architecture.md)
+# [Home](https://github.com/VladisM/MARK_II-SoC/wiki)
+
+# [CPU architecture](https://github.com/VladisM/MARK_II-SoC/wiki/CPU-Architecture)
 * Registers
 * Instruction set
 * Memory space
 * Interrupts
 
-# [Peripherals](peripherials/Peripherals.md)
+# [Peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Peripherials)
 * ROM
 * RAM
 * GPIO
@@ -12,4 +14,4 @@
 * Interrupt driver
 * PWM generator
 
-# [Tools](tools/Tools.md)
+# [Tools](https://github.com/VladisM/MARK_II-SoC/wiki/Tools)
