@@ -1,4 +1,4 @@
-# [CPU architecture](cpu_architecture/CPU-Architecture.md)
+# [CPU architecture](Vladis_M/MARK_II-SoC/wiki/cpu_architecture/CPU-Architecture.md)
 * Registers
 * Instruction set
 * Memory space
