@@ -2,6 +2,7 @@
 * Registers
 * Instruction set
 * Memory space
+* Interrupts
 
 # [Peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Peripherals)
 * ROM
