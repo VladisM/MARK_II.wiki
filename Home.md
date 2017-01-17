@@ -1,7 +1,20 @@
-Welcome to the MARK II SoC wiki!
+MARK II is simple SoC written in VHDL for synthetization into cheap FPGA. SoC consist of simple RISC like CPU and a few peripherals. 
 
-You can found a few information about MARK II here. There isn't too
-much, and if you are interested in my project, just write me an
-email, I will send you more documents.
+List of peripherals is
 
-**This wiki is under hard development!**
+* UARTs
+* Timers with PWM output
+* System Timer
+* GPIO
+* Interrupt controller
+* RAM & ROM
+
+Main features of the CPU are
+* 32b CPU
+* Following Von Neuman architecture
+* Up to 2^20 linear address space
+* 32 interrupt sources
+* 16 registers include three special registers
+* Unified length of all instructions
+
+This wiki should be reference manual for work with SoC. Also, it can help those who are interested in MARK II get more information. 
