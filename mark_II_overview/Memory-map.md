@@ -2,7 +2,7 @@ Peripheral       | Start address | End address
 -----------------|---------------|------------
 ROM              | 0x00000       | 0x000FF
 GPIO             | 0x00100       | 0x00103
-SysTimer         | 0x00104       | 0x00105
+System Timer     | 0x00104       | 0x00105
 Interrupt driver | 0x00108       | 0x00108
 UART 0           | 0x0010A       | 0x0010B
 UART 1           | 0x0010C       | 0x0010D
