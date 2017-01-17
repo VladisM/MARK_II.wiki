@@ -1,0 +1,1 @@
+![System architecture](https://raw.githubusercontent.com/wiki/VladisM/MARK_II-SoC/img/MARK_II.png)
