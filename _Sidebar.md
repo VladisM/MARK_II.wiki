@@ -11,7 +11,7 @@
 * [Memory space](https://github.com/VladisM/MARK_II-SoC/wiki/Memory-space)
 * [Interrupts](https://github.com/VladisM/MARK_II-SoC/wiki/Interrupts)
 
-### [Peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Peripherials)
+### Peripherals
 * [ROM](https://github.com/VladisM/MARK_II-SoC/wiki/ROM)
 * [RAM](https://github.com/VladisM/MARK_II-SoC/wiki/RAM)
 * [GPIO](https://github.com/VladisM/MARK_II-SoC/wiki/GPIO)
