@@ -12,6 +12,7 @@
 * [GPIO](https://github.com/VladisM/MARK_II-SoC/wiki/GPIO)
 * UART
 * Interrupt driver
-* PWM generator
+* Timer
+* SysTimer
 
 ### [Tools](https://github.com/VladisM/MARK_II-SoC/wiki/Tools)
