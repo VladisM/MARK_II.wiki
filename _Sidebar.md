@@ -3,7 +3,7 @@
 ### [MARK II overview](https://github.com/VladisM/MARK_II-SoC/wiki/MARK-II-overview)
 * [Memory map](https://github.com/VladisM/MARK_II-SoC/wiki/Memory-map)
 * [Interrupt sources](https://github.com/VladisM/MARK_II-SoC/wiki/Interrupt-sources)
-* [Short info about peripherals](https://github.com/VladisM/MARK_II-SoC/wiki/Brief-Peripheral-Info)
+* [Brief peripheral info](https://github.com/VladisM/MARK_II-SoC/wiki/Brief-peripheral-info)
 
 ### [CPU architecture](https://github.com/VladisM/MARK_II-SoC/wiki/CPU-Architecture)
 * [Registers](https://github.com/VladisM/MARK_II-SoC/wiki/Registers)
