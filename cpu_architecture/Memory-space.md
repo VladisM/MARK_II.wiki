@@ -8,7 +8,7 @@ should be mapped there too.
 
 There are two instruction for working with memory. One is LD for reading
 from memory, and second is ST for writing into memory. Both instruction can
-use absolute addressing mode (address is part of instruction) or addressing 
+use absolute addressing mode (address is part of instruction) or indirect addressing 
 with register (address is stored in register).
 
 ## Stack
