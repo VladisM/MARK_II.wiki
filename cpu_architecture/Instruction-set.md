@@ -1,26 +1,31 @@
 Instruction              | Explanation
 -------------------------|---------------------
-**MOV RA RB**            | move reg RB into RA
-**MVIL RA cons16**       | RA = (RA and x"FFFF0000") or cons16  
-**RET**                  | return from subrutine
-**ADD RA RB**            | RA = RA + RB
-**SUB RA RB**            | RA = RA - RB 
-**OR RA RB**             | RA = RA or RB
-**AND RA RB**            | RA = RA and RB
-**NOT RA**               | RA = ~RA
-**XOR RA RB**            | RA = RA xor RB
-**ROL RA**               | RA = RA << 1
-**ROR RA**               | RA = RA >> 1
-**INC RA**               | RA = ++RA
-**DEC RA**               | RA = --RA
-**MVIH RA cons16**       | RA = (RA and x"0000FFFF") or (cons16 << 16)  
-**RETI**                 | return from interrupt
-**CALL addr20**          | call subroutine at addr20, store PC at stack
-**LD RA addr20**         | RA = mem[addr20]
-**ST RA addr20**         | mem[addr20] = RA
-**BEQ RA RB addr20**     | if RA == RB then PC = addr20
-**BNE RA RB addr20**     | if RA != RB then PC = addr20
-**BLT RA RB addr20**     | if RA < RB then PC = addr20
-**BLTU RA RB addr20**    | if RA < RB then PC = addr20 (comparing unsigned)
-**BGE RA RB addr20**     | if RA >= RB then PC = addr20
-**BGEU RA RB addr20**    | if RA >= RB then PC = addr20 (comparing unsigned)
+** RET **                | return from subroutine
+** RETI **               | return from interrupt
+** CALLI **              | call subroutine (address in instruction)
+** PUSH **               | store register into stack
+** POP **                | get data from stack
+** LDI **                | load from memory (address in instruction)
+** STI **                | store into memory (address in instruction)
+** BZI **                | branch if register is zero (address in instruction)
+** BNZI **               | branch if register isn't zero (address in instruction)
+** MOV **                | move data between register
+** CMP **                | compare two registers
+** AND **                | bitwise AND
+** OR **                 | bitwise OR
+** XOR **                | bitwise XOR
+** ADD **                | addition
+** SUB **                | subtraction
+** INC **                | increment
+** DEC **                | decrement
+** LSL **                | logical shift to left
+** LSR **                | logical shift to right
+** ROL **                | rotate to left
+** ROR **                | rotate to right
+** MVIL **               | move immediate data into lower half of reg
+** MVIH **               | move immediate data into higher half or reg
+** CALL **               | call subroutine (address in register)
+** LD **                 | load from memory (address in register)
+** ST **                 | store into memory (address in register)
+** BZ **                 | branch if register is zero (address in register)
+** BNZ **                | branch if register isn't zero (address in register)
