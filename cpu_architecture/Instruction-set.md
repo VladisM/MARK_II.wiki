@@ -54,5 +54,10 @@ PUSH and POP are instruction for stack operation. PUSH save data from specified 
 
 Instruction LD and LDI load data from memory into specified register. Memory is organized as 32b words and these instruction work only with 32b words. Instruction LD have address in it's instruction word and LDI use address from specified register.
 
-Instruction ST and STI are simillar to LD and LDI, but they are load data into memory. 
+Instruction ST and STI are similar to LD and LDI, but they are load data into memory. 
 
+### Data move instructions
+
+Instruction that are intended for moving data. There are only three instruction of this type. First is MOV. MOV instruction move data from one register into another. Actually, copy from one register into another. 
+
+Another two instruction from this group are MVIH and MVIL. Both are intended for loading immediate values into register, but because there are 32bit register, instruction are 32bit wide and there have to be space for opcode in instruction word, MVI instruction is splitted into MVIH and MVIL. MVIL will load lower 16b into specified register and MVIH upper 16bit.
