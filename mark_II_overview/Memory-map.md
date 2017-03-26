@@ -4,6 +4,7 @@ ROM              | 0x000000       | 0x0000FF
 GPIO             | 0x000100       | 0x000103
 System Timer     | 0x000104       | 0x000105
 Interrupt driver | 0x000108       | 0x000108
+PS2 Keyboard     | 0x000109       | 0x000109
 UART 0           | 0x00010A       | 0x00010B
 UART 1           | 0x00010C       | 0x00010D
 UART 2           | 0x00010E       | 0x00010F
