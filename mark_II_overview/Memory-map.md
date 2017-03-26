@@ -1,16 +1,18 @@
-Peripheral       | Start address | End address
------------------|---------------|------------
-ROM              | 0x00000       | 0x000FF
-GPIO             | 0x00100       | 0x00103
-System Timer     | 0x00104       | 0x00105
-Interrupt driver | 0x00108       | 0x00108
-UART 0           | 0x0010A       | 0x0010B
-UART 1           | 0x0010C       | 0x0010D
-UART 2           | 0x0010E       | 0x0010F
-Timer 0          | 0x00110       | 0x00113
-Timer 1          | 0x00114       | 0x00117
-Timer 2          | 0x00118       | 0x0011B
-Timer 3          | 0x0011C       | 0x0011F
-RAM              | 0x00400       | 0x007FF
+Peripheral       | Start address  | End address
+-----------------|----------------|------------
+ROM              | 0x000000       | 0x0000FF
+GPIO             | 0x000100       | 0x000103
+System Timer     | 0x000104       | 0x000105
+Interrupt driver | 0x000108       | 0x000108
+UART 0           | 0x00010A       | 0x00010B
+UART 1           | 0x00010C       | 0x00010D
+UART 2           | 0x00010E       | 0x00010F
+Timer 0          | 0x000110       | 0x000113
+Timer 1          | 0x000114       | 0x000117
+Timer 2          | 0x000118       | 0x00011B
+Timer 3          | 0x00011C       | 0x00011F
+on-chip RAM      | 0x000400       | 0x0007FF
+VGA              | 0x001000       | 0x001FFF
+external SRAM    | 0x100000       | 0x11FFFF
 
-In the table are simple memory map. There are listed all peripherals implemented in MARK II SoC. Each peripheral have one or more registers at different addresses. Lets say, GPIO have 0x00100 as base address, one of the GPIO register is DDRB register with offset +3, so address of DDRB register is 0x00103. For informations about individual register please see corresponding peripheral pages.
+In the table is simple memory map. There are listed all peripherals implemented in MARK II SoC. Each peripheral have one or more registers at different addresses. Lets say, GPIO have 0x00100 as base address, one of the GPIO register is DDRB register with offset +3, so address of DDRB register is 0x00103. For informations about individual register please see corresponding peripheral pages.
