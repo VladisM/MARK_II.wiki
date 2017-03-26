@@ -1,6 +1,6 @@
-## ROM
+## On-chip ROM
 
-ROM is small memory for your program, it can be initialized with content at the synthesizing design into FPGA. This memory have only 1kB (256 words). 
+On-chip ROM is small memory for your program, it can be initialized with content at the synthesizing design into FPGA. This memory have only 1kB (256 words). 
 
 ## GPIO
 
