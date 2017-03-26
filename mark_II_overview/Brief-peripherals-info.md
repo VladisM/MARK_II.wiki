@@ -22,6 +22,12 @@ Universal asynchronous receiver/transmitter is intended for serial comunication 
 
 Basic 16b timers with PWM output generation and interrupts. Timer can generate interrupt on compare match like SysTimer, on overflow or on both.
 
-## RAM
+## on-chip RAM
 
-Bigger place for data and program. CPU can run program from there too because it is designed as Von Neuman architecture. RAM have 4kB in size, so there are 1024 words.
+Bigger place for data and program. CPU can run program from there too because it is designed as Von Neuman architecture. RAM have 4kB in size, so there are 1024 words. This RAM is faster than external, you can use it for accelerate your programs by storing them here, or at least, store variables here.
+
+## PS2 driver
+
+## VGA driver
+
+## external SRAM
