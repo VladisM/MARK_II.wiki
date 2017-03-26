@@ -1,37 +1,3 @@
-## List of instruction
-
-Instruction          | Explanation
----------------------|---------------------
-RET                  | return from subroutine
-RETI                 | return from interrupt
-CALLI                | call subroutine (address in instruction)
-PUSH                 | store register into stack
-POP                  | get data from stack
-LDI                  | load from memory (address in instruction)
-STI                  | store into memory (address in instruction)
-BZI                  | branch if register is zero (address in instruction)
-BNZI                 | branch if register isn't zero (address in instruction)
-MOV                  | move data between register
-CMP                  | compare two registers
-AND                  | bitwise AND
-OR                   | bitwise OR
-XOR                  | bitwise XOR
-ADD                  | addition
-SUB                  | subtraction
-INC                  | increment
-DEC                  | decrement
-LSL                  | logical shift to left
-LSR                  | logical shift to right
-ROL                  | rotate to left
-ROR                  | rotate to right
-MVIL                 | move immediate data into lower half of reg
-MVIH                 | move immediate data into higher half or reg
-CALL                 | call subroutine (address in register)
-LD                   | load from memory (address in register)
-ST                   | store into memory (address in register)
-BZ                   | branch if register is zero (address in register)
-BNZ                  | branch if register isn't zero (address in register)
-
 ## Instruction explanation
 
 There is only quick explanation of meaning individual instruction. If you want to see binary format, see isa.xlsx file in doc folder.
@@ -75,3 +41,37 @@ There are also shifting instructions LSL, LSR, ROL and ROR. LSL for logical shif
 ### Special instructions
 
 Currently there is only one special instruction and that is CMP. This instruction is mandatory for branching. With this instruction you can compare two register with specified condition and store 1 if "expression" is true or 0 if false, into specified register.
+
+## List of instruction
+
+Instruction          | Explanation                                             | Comment
+---------------------|---------------------------------------------------------|--------------------------------------------
+RET                  | SP++; PC <= mem(SP)                                     | return from subroutine
+RETI                 | SP++; PC <= mem(SP)                                     | return from interrupt
+CALLI rA             | mem(SP) <= PC; SP--; PC <= reg(rA)                      | call subroutine (address in register)
+PUSH rA              | mem(SP) <= reg(rA); SP--                                | store register into stack
+POP rA               | SP++ reg(rA) <= mem(SP)                                 | get data from stack
+LDI rA rB            | reg(rB) <= mem(reg(rA))                                 | load from memory (address in register)
+STI rA rB            | mem(reg(rB)) <= reg(rA)                                 | store into memory (address in register)
+BZI rA rB            | if reg(rA) = 0 then PC <= reg(rB)                       | branch if register is zero (address in register)
+BNZI rA rB           | if reg(rA) != 0 then PC <= reg(rB)                      | branch if register isn't zero (address in register)
+MOV rA rB            | reg(rB) <= reg(rA)                                      | move data between register
+CMP Cond rA rB rC    | if reg(rA) „Cond“ reg(rB) then reg(rC) <= 1             | compare two registers
+AND rA rB rC         | reg(rC) <= reg(rA) AND reg(rB)                          | bitwise AND
+OR  rA rB rC         | reg(rC) <= reg(rA) OR reg(rB)                           | bitwise OR
+XOR rA rB rC         | reg(rC) <= reg(rA) XOR reg(rB)                          | bitwise XOR
+ADD rA rB rC         | reg(rC) <= reg(rA) + reg(rB)                            | addition
+SUB rA rB rC         | reg(rC) <= reg(rA) - reg(rB)                            | subtraction
+INC rA rB            | reg(rB) <= reg(rA) + 1                                  | increment
+DEC rA rB            | reg(rB) <= reg(rA) - 1                                  | decrement
+LSL Dist rA rB       | reg(rB) <= reg(rA) left shift by "Dist"                 | logical shift to left
+LSR Dist rA rB       | reg(rB) <= reg(rA) righ shift by "Dist"                 | logical shift to right
+ROL Dist rA rB       | reg(rB) <= reg(rA) left rotate by "Dist"                | rotate to left
+ROR Dist rA rB       | reg(rB) <= reg(rA) righ rotate by "Dist"                | rotate to right
+MVIL rA Cons16       | reg(rA) <= (reg(rA) AND 0xFFFF0000) OR "Cons16"         | move immediate data into lower half of reg
+MVIH rA Cons16       | reg(rA) <= (reg(rA) AND 0x0000FFFF) OR ("Cons16" << 16) | move immediate data into higher half or reg
+CALL Addr            | mem(SP) <= PC; SP--; PC <= Addr                         | call subroutine (address in instruction)
+LD Addr rA           | reg(rA) <= mem(Addr)                                    | load from memory (address in instruction)
+ST rA Addr           | mem(Addr) <= reg(rA)                                    | store into memory (address in instruction)
+BZ rA Addr           | if reg(rA) = 0 then PC <= Addr                          | branch if register is zero (address in instruction)
+BNZ rA Addr          | if reg(rA) != 0 then PC <= Addr                         | branch if register isn't zero (address in instruction)
