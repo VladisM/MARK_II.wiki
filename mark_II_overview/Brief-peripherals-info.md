@@ -22,7 +22,7 @@ Universal asynchronous receiver/transmitter is intended for serial comunication 
 
 Basic 16b timers with PWM output generation and interrupts. Timer can generate interrupt on compare match like SysTimer, on overflow or on both.
 
-## on-chip RAM
+## On-chip RAM
 
 Bigger place for data and program. CPU can run program from there too because it is designed as Von Neuman architecture. RAM have 4kB in size, so there are 1024 words. This RAM is faster than external, you can use it for accelerate your programs by storing them here, or at least, store variables here.
 
@@ -34,6 +34,6 @@ With PS2 driver you can connect keyboard to the SoC. This driver is really simpl
 
 VGA driver is useful form of output. It work in text mode with resolution 80x30 characters. Each character have size 8x16 pixels. This is 640x480@73hz effective resolution. VGA driver also support colors, you can specify color for foreground (character) and for background. 
 
-## external SRAM
+## External SRAM
 
 Driver of external SRAM. It allow connect up to 256kx16 SRAM. This driver will be soon replaced with better SDRAM driver for larger memory space.
