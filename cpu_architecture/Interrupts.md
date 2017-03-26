@@ -28,7 +28,7 @@ There is only two words for every vector. This is enough only for code like this
 
 ```
 .ORG UART1_RX_VECTOR
-    CALL UART_RX_ISR
+    CALL UART1_RX_ISR
     RETI
 ```
 Instruction RETI is mandatory. It will inform interrupt driver that ISR is completed and CPU is ready to take another
