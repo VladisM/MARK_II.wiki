@@ -18,7 +18,7 @@ Int number | Peripheral   | Vector
 15         | Timer 1      | 0x00002E
 16         | Timer 2      | 0x000030
 17         | Timer 3      | 0x000032
-18         | -            | 0x000034
+18         | PS2 Keyboard | 0x000034
 19         | -            | 0x000036
 20         | -            | 0x000038
 21         | -            | 0x00003A
