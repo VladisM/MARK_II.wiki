@@ -28,6 +28,12 @@ Bigger place for data and program. CPU can run program from there too because it
 
 ## PS2 driver
 
+With PS2 driver you can connect keyboard to the SoC. This driver is really simple and it is able only to receive data from keyboard. It will also generate interrupt when data from keyboard come.
+
 ## VGA driver
 
+VGA driver is useful form of output. It work in text mode with resolution 80x30 characters. Each character have size 8x16 pixels. This is 640x480@73hz effective resolution. VGA driver also support colors, you can specify color for foreground (character) and for background. 
+
 ## external SRAM
+
+Driver of external SRAM. It allow connect up to 256kx16 SRAM. This driver will be soon replaced with better SDRAM driver for larger memory space.
