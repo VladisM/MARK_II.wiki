@@ -19,5 +19,8 @@
 * Interrupt driver
 * Timer
 * SysTimer
+* VGA driver
+* PS2 driver
+* External SRAM
 
 ### [Tools](https://github.com/VladisM/MARK_II-SoC/wiki/Tools)
