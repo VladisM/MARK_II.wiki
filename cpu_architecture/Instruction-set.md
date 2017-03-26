@@ -1,3 +1,5 @@
+## List of instruction
+
 Instruction          | Explanation
 ---------------------|---------------------
 RET                  | return from subroutine
@@ -29,3 +31,28 @@ LD                   | load from memory (address in register)
 ST                   | store into memory (address in register)
 BZ                   | branch if register is zero (address in register)
 BNZ                  | branch if register isn't zero (address in register)
+
+## Instruction explanation
+
+There is only quick explanation of meaning individual instruction. If you want to see binary format, see isa.xlsx file in doc folder.
+
+### Program control instructions
+These instruction control program flow. In this group are instruction RET, RETI, CALLI, BZI, BNZI, CALL, BZ and BNZ.
+
+Instruction RETI is intended for returning from interrupt service routine. It is necessary inform interrupt driver about completing the ISR. So, this is reason why there is RETI.
+
+Instruction RET, CALL and CALLI are for implementing subroutines. Instruction CALL is similar to CALLI, both call subroutine and store return address into stack. But instruction CALL excepting absolute address of subroutine. Instruction CALLI, on the another hand, excepting register where the subroutine address is stored. Instruction RET will take return address from stack and continue normal program execution.
+
+There are also instruction for conditional jumps. They are BZI, BNZI, BZ and BNZ. BZ mean "branch zero" and BNZ mean "branch nonzero", suffix I mean where address to jump is stored. If there is I in instruction, address is stored in some register, instruction without I have address in their instruction word.
+
+There isn't any flags for conditional jumps, for example, instruction BZ jump when in specified register is zero, if there is another value, it will continue without jumping.
+
+### Memory instructions
+These instruction work with memory. They are LD, LDI, ST, STI, PUSH and POP. 
+
+PUSH and POP are instruction for stack operation. PUSH save data from specified register into stack and decrement stack pointer. POP instruction increment stack pointer and then store data from stack into specified register.
+
+Instruction LD and LDI load data from memory into specified register. Memory is organized as 32b words and these instruction work only with 32b words. Instruction LD have address in it's instruction word and LDI use address from specified register.
+
+Instruction ST and STI are simillar to LD and LDI, but they are load data into memory. 
+
