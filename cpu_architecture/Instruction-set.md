@@ -40,7 +40,7 @@ There are also shifting instructions LSL, LSR, ROL and ROR. LSL for logical shif
 
 ### Special instructions
 
-Currently there is only one special instruction and that is CMP. This instruction is mandatory for branching. With this instruction you can compare two register with specified condition and store 1 if "expression" is true or 0 if false, into specified register.
+Currently there is only one special instruction and that is CMP. This instruction is mandatory for branching. With this instruction you can compare two register with specified comparison type and store 1 if "expression" is true or 0 if false, into specified register.
 
 ## List of instruction
 
@@ -56,7 +56,7 @@ STI rA rB            | mem(reg(rB)) <= reg(rA)                                 |
 BZI rA rB            | if reg(rA) = 0 then PC <= reg(rB)                       | branch if register is zero (address in register)
 BNZI rA rB           | if reg(rA) != 0 then PC <= reg(rB)                      | branch if register isn't zero (address in register)
 MOV rA rB            | reg(rB) <= reg(rA)                                      | move data between register
-CMP Cond rA rB rC    | if reg(rA) „Cond“ reg(rB) then reg(rC) <= 1             | compare two registers
+CMP Comp rA rB rC    | if reg(rA) „Comp“ reg(rB) then reg(rC) <= 1             | compare two registers
 AND rA rB rC         | reg(rC) <= reg(rA) AND reg(rB)                          | bitwise AND
 OR  rA rB rC         | reg(rC) <= reg(rA) OR reg(rB)                           | bitwise OR
 XOR rA rB rC         | reg(rC) <= reg(rA) XOR reg(rB)                          | bitwise XOR
