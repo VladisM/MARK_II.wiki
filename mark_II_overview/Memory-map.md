@@ -12,8 +12,8 @@ Timer 0          | 0x000110       | 0x000113
 Timer 1          | 0x000114       | 0x000117
 Timer 2          | 0x000118       | 0x00011B
 Timer 3          | 0x00011C       | 0x00011F
-on-chip RAM      | 0x000400       | 0x0007FF
+on-chip RAM0     | 0x000400       | 0x0007FF
 VGA              | 0x001000       | 0x001FFF
-external SRAM    | 0x100000       | 0x11FFFF
+on-chip RAM1     | 0x100000       | 0x101FFF
 
 In the table is simple memory map. There are listed all peripherals implemented in MARK II SoC. Each peripheral have one or more registers at different addresses. Lets say, GPIO have 0x00100 as base address, one of the GPIO register is DDRB register with offset +3, so address of DDRB register is 0x00103. For informations about individual register please see corresponding peripheral pages.
