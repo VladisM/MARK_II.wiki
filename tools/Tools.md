@@ -1,11 +1,11 @@
-MARK II is not only SoC, there is also a few tools what will help
-you to write software for MARK II. You can found them as individual
-projects hosted on GitHub.
+MARK II is not only SoC, there is also several tools that will help
+you to write software for MARK_II. They are writen in Python and are placed in
+tools directory. Tools are primary intended for using under linux with python 2.7.
 
-* [Assembler](https://github.com/VladisM/MARK_II-Assembler)
-* [Disassembler](https://github.com/VladisM/MARK_II-Disassembler)
-* [Emulator](https://github.com/VladisM/MARK_II-Emulator)
+Tools consist from:
 
-These tools are Written in C # and are licensed under the GPL. So,
-feel free to use, modify and Improve them. You can found more
-informations on their pages.
+* [Two pass assembler](https://github.com/VladisM/MARK_II/wiki/tools-assembler)
+* [Linker](https://github.com/VladisM/MARK_II/wiki/tools-linker)
+* [Emulator](https://github.com/VladisM/MARK_II/wiki/tools-emulator)
+* [Disassembler](https://github.com/VladisM/MARK_II/wiki/tools-disassembler)
+
