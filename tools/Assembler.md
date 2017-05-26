@@ -62,9 +62,9 @@ Value "0xAA" will be automaticaly placed everywhere "byte" is written, when macr
 
 Numbers are parsed in C like form so:
 
-0x10    -   hexadecimal number, 16 in decimal form
-0b1010  -   binary number, 9 in decimal form
-74      -   decimal number 74
+    0x10    -   hexadecimal number, 16 in decimal form
+    0b1010  -   binary number, 9 in decimal form
+    74      -   decimal number 74
 
 # Labels
 
