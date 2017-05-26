@@ -9,3 +9,6 @@ Tools consist from:
 * [Emulator](https://github.com/VladisM/MARK_II/wiki/Emulator)
 * [Disassembler](https://github.com/VladisM/MARK_II/wiki/Disassembler)
 
+Typical workflow is on following image.
+
+![workflow](https://raw.githubusercontent.com/wiki/VladisM/MARK_II/img/toolworkflos.png)
