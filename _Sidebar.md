@@ -24,6 +24,4 @@
 
 ### [Tools](https://github.com/VladisM/MARK_II/wiki/Tools)
 * [Assembler](https://github.com/VladisM/MARK_II/wiki/Assembler)
-* [Linker](https://github.com/VladisM/MARK_II/wiki/Linker)
 * [Emulator](https://github.com/VladisM/MARK_II/wiki/Emulator)
-* [Disassembler](https://github.com/VladisM/MARK_II/wiki/Disassembler)
