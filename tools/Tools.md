@@ -4,8 +4,8 @@ tools directory. Tools are primary intended for using under linux with python 2.
 
 Tools consist from:
 
-* [Two pass assembler](https://github.com/VladisM/MARK_II/wiki/tools-assembler)
-* [Linker](https://github.com/VladisM/MARK_II/wiki/tools-linker)
-* [Emulator](https://github.com/VladisM/MARK_II/wiki/tools-emulator)
-* [Disassembler](https://github.com/VladisM/MARK_II/wiki/tools-disassembler)
+* [Two pass assembler](https://github.com/VladisM/MARK_II/wiki/Assembler)
+* [Linker](https://github.com/VladisM/MARK_II/wiki/Linker)
+* [Emulator](https://github.com/VladisM/MARK_II/wiki/Emulator)
+* [Disassembler](https://github.com/VladisM/MARK_II/wiki/Disassembler)
 

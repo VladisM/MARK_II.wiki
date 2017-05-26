@@ -23,33 +23,40 @@ Assembler have build-in preprocessor. This preprocessor have one pass architectu
 
     #endmacro         -   close macro body and write it into macro table
 
-
 # Macros
 
-Macro is small sequence of code that can be simple defined once and pasted
-into code many times. Lets say there is an macro called "setLed". You can
-invoke it with code like this:
+Macro is small sequence of code that can be simple defined once and pasted into code many times. Lets say there is an macro called "setLed". You can invoke it with code like this:
 
     $setLed
 
-Prefix $ is mandatory when invoking macro and tell the preprocesor "I wan't
-paste macro setLed here!". Preprocesor then take body of setLed macro and
-paste it into output buffer.
+Prefix $ is mandatory when invoking macro and tell the preprocesor "I wan't paste macro setLed here!". Preprocesor then take body of setLed macro and paste it into output buffer.
 
-Macro can be defined using #macro and #endmacro preprocesor commands. For
-example we will define macro setLed.
+Macro can be defined using #macro and #endmacro preprocesor commands. For example we will define macro setLed.
 
     #macro setLed
         MVIL R1 0x0001
         ST R1 PORTA
     #endmacro
 
-## Limitations:
+## Arguments
+
+Macros can have arguments in ther definition. This feature is used in same way as argument in C functions. For first you have to define macro with argument in name. Let's say we want an macro "send" for sending by urat. This macro will have one argument - byte to send. Code should look something like this:
+
+    #macro send byte
+        ;some code for prepare sending
+        ST byte UDR0
+    #endmacro
+
+Well, now we have macro defined, we will use it somewhere in the code like this:
+
+    $send 0xAA
+
+Value "0xAA" will be automaticaly placed everywhere "byte" is written, when macro is invoking.
+
+## Limitations
 
    * Macros can't be nested.
-   * Macros can't use labels.
    * Macro have to be defined before invoking.
-
 
 # Numbers
 
@@ -57,12 +64,11 @@ Numbers are parsed in C like form so:
 
 0x10    -   hexadecimal number, 16 in decimal form
 0b1010  -   binary number, 9 in decimal form
-74      -   decimal number
+74      -   decimal number 74
 
 # Labels
 
-When they are defined, they have to be followed with semicollon ':'. When
-used (eg. with CALL instruction), semicollon is not used anymore. Example code:
+When they are defined, they have to be followed with semicollon ':'. When used (eg. with CALL instruction), semicollon is not used anymore. Example code:
 
     halt:
         OR R0 R0 R0
@@ -93,3 +99,6 @@ They have to start with dot '.'. They are used for controlling assembler.
     .IMPORT name        -   Import exported label from another object file. This
                             pseudoinstruction create an special symbol. Special
                             symbols are then printed into object file for linker.
+
+    .MVI register value -   Load register with 32b value. This is usefull when
+                            you want load constants into registers.
