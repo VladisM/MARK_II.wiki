@@ -11,4 +11,4 @@ Tools consist from:
 
 Typical workflow is on following image.
 
-![workflow](https://raw.githubusercontent.com/wiki/VladisM/MARK_II/img/toolworkflos.png)
+![workflow](https://raw.githubusercontent.com/wiki/VladisM/MARK_II/img/toolworkflow.png)
