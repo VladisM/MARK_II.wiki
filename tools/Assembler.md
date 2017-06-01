@@ -53,10 +53,43 @@ Well, now we have macro defined, we will use it somewhere in the code like this:
 
 Value "0xAA" will be automaticaly placed everywhere "byte" is written, when macro is invoking.
 
+## Labels inside macros
+
+Assembler have build in support for labels inside macros. This mean, you can define label in macro and then call it. But this feature have exception that normal labels doesn't.
+
+You can call label only within macro definition itself. There is no way to call label defined inside macro from normal code. This is because when you invoke macro, labels get automatically renamed. There is unique name for each instance of macro.
+
+See example bellow to get this clear.
+
+    ;define new macro for delay
+
+    #macro delay time
+        .MVI R1 time
+        loop:
+        DEC R1 R1
+        CMP EQ R1 R0 R2
+        BZ R2 loop
+    #endmacro
+
+    ; some usefull code is here
+    OR R0 R0 R0
+
+    $delay 100      ; invoke macro "delay"
+
+    ; assembler take definition of delay macro - replace loop "label" with "loop1"
+    ; (1 because this is first instance of this macro) - and place macro body there
+
+    ; there is another tons of usefull code
+    OR R0 R0 R0
+
+    $delay 1000     ; next instance of delay - now "loop2" is created
+
+
 ## Limitations
 
    * Macros can't be nested.
-   * Macro have to be defined before invoking.
+   * Macro have to be complete defined before invoking.
+       * This also mean any recursion.
 
 # Numbers
 
