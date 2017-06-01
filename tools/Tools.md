@@ -4,11 +4,13 @@ tools directory. Tools are primary intended for using under linux with python 2.
 
 Tools consist from:
 
-* [Two pass assembler](https://github.com/VladisM/MARK_II/wiki/Assembler)
-* [Linker](https://github.com/VladisM/MARK_II/wiki/Linker)
-* [Emulator](https://github.com/VladisM/MARK_II/wiki/Emulator)
-* [Disassembler](https://github.com/VladisM/MARK_II/wiki/Disassembler)
+* Assembler - translate programs from symbolic language into machine code
+* Linker - link multiple object files into loader module
+* Emulator - emulate part of the SoC
+* Disassembler - disassemble programs from machine code
+* ldm2mif - script that convert loader module into mif and also can perform relocation
+* Loader - perform relocation and load program into memory with serial bootloader
 
 Typical workflow is on following image.
 
-![workflow](https://raw.githubusercontent.com/wiki/VladisM/MARK_II/img/toolworkflos.png)
+![workflow](https://raw.githubusercontent.com/wiki/VladisM/MARK_II/img/toolworkflow.png)
