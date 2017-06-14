@@ -14,29 +14,32 @@ There are also instruction for conditional jumps. They are BZI, BNZI, BZ and BNZ
 There isn't any flags for conditional jumps, for example, instruction BZ jump when in specified register is zero, if there is another value, it will continue without jumping.
 
 ### Memory instructions
-These instruction work with memory. They are LD, LDI, ST, STI, PUSH and POP. 
+These instruction work with memory. They are LD, LDI, ST, STI, PUSH and POP.
 
 PUSH and POP are instruction for stack operation. PUSH save data from specified register into stack and decrement stack pointer. POP instruction increment stack pointer and then store data from stack into specified register.
 
 Instruction LD and LDI load data from memory into specified register. Memory is organized as 32b words and these instruction work only with 32b words. Instruction LD have address in it's instruction word and LDI use address from specified register.
 
-Instruction ST and STI are similar to LD and LDI, but they are load data into memory. 
+Instruction ST and STI are similar to LD and LDI, but they are load data into memory.
 
 ### Data move instructions
 
-Instruction that are intended for moving data. There are only three instruction of this type. First is MOV. MOV instruction move data from one register into another. Actually, copy from one register into another. 
+Instruction that are intended for moving data. There are only four instruction of this type. First is MOV. MOV instruction move data from one register into another. Actually, copy from one register into another.
 
 Another two instruction from this group are MVIH and MVIL. Both are intended for loading immediate values into register, but because there are 32bit register, instruction are 32bit wide and there have to be space for opcode in instruction word, MVI instruction is splitted into MVIH and MVIL. MVIL will load lower 16b into specified register and MVIH upper 16bit.
 
+Last instruction for moving is MVIA. MVIA is similar to MVIL and MVIH, but constant for loading is 24bit wide. Because
+address bus of MARK II CPU is 24bit wide, this insruction is perfect for loading address into registers.
+
 ### Computation instructions
 
-These instruction are intended for computation on the data. MARK II CPU use three operand arithmetic, so you have to specify three register, two for operand, and one for result. But, there are also few instruction where only one operand is used, for example increment instruction. 
+These instruction are intended for computation on the data. MARK II CPU use three operand arithmetic, so you have to specify three register, two for operand, and one for result. But, there are also few instruction where only one operand is used, for example increment instruction.
 
-CPU is able to do basic bitwise operations, concretely AND, OR, XOR. There are also ADD and SUB instruction for adding and subtracting, be ware there is no overflow control. 
+CPU is able to do basic bitwise operations, concretely AND, OR, XOR. There are also ADD and SUB instruction for adding and subtracting, be ware there is no overflow control.
 
-Instructions IND and DEC instructions for incrementing and decrementing register, these instruction use only two operand, one for input operand and second for result. 
+Instructions IND and DEC instructions for incrementing and decrementing register, these instruction use only two operand, one for input operand and second for result.
 
-There are also shifting instructions LSL, LSR, ROL and ROR. LSL for logical shift to left, LSR for logical shift to right, ROL for rotate to left and ROR for rotate to right. You can also specify distance from 0 to 15. Shift and rotations are done in barrel shifter. 
+There are also shifting instructions LSL, LSR, ROL and ROR. LSL for logical shift to left, LSR for logical shift to right, ROL for rotate to left and ROR for rotate to right. You can also specify distance from 0 to 15. Shift and rotations are done in barrel shifter.
 
 ### Special instructions
 
@@ -75,3 +78,4 @@ LD Addr rA           | reg(rA) <= mem(Addr)                                    |
 ST rA Addr           | mem(Addr) <= reg(rA)                                    | store into memory (address in instruction)
 BZ rA Addr           | if reg(rA) = 0 then PC <= Addr                          | branch if register is zero (address in instruction)
 BNZ rA Addr          | if reg(rA) != 0 then PC <= Addr                         | branch if register isn't zero (address in instruction)
+MVIA rA Addr         | reg(rA) <= Addr                                         | load 24b constant into specified register
