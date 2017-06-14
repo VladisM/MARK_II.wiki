@@ -29,7 +29,7 @@ Instruction that are intended for moving data. There are only four instruction o
 Another two instruction from this group are MVIH and MVIL. Both are intended for loading immediate values into register, but because there are 32bit register, instruction are 32bit wide and there have to be space for opcode in instruction word, MVI instruction is splitted into MVIH and MVIL. MVIL will load lower 16b into specified register and MVIH upper 16bit.
 
 Last instruction for moving is MVIA. MVIA is similar to MVIL and MVIH, but constant for loading is 24bit wide. Because
-address bus of MARK II CPU is 24bit wide, this insruction is perfect for loading address into registers.
+address bus of MARK II CPU is 24bit wide, this instruction is perfect for loading address into registers.
 
 ### Computation instructions
 
