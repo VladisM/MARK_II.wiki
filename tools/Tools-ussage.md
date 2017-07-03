@@ -13,11 +13,11 @@
 
 Assembler take one file with ".asm" and translate it into object file ".o". Object files are
 then readed by linker and linked together into loadable module ".ldm". You can skip linker step
-by specifiing "--skip-linker" argument.
+by specifying "--skip-linker" argument.
 
 Please note, if you use preprocessor directive "#include file.asm", you don't need this file linked, because
 preprocessor take whole "file.asm" and paste it into current file. Linker is needed when you used
-pseudoinstruction ".IMPORT label".
+pseudo-instruction ".IMPORT label".
 
 ## Linker
 
@@ -31,9 +31,9 @@ pseudoinstruction ".IMPORT label".
 
 
 Link multiple object files into one loadable module. Linker is necessary when you split
-your code into multiple files and use ".EXPORT label" and ".IMPORT label" pseudoinstructions.
+your code into multiple files and use ".EXPORT label" and ".IMPORT label" pseudo-instructions.
 
-In that case just compile each file separed and then call:
+In that case just compile each file separated and then call:
 
     # linker file1.o file2.o
 
@@ -45,8 +45,8 @@ In that case just compile each file separed and then call:
         -h --help           Print this help.
         -o <file>           Output MIF name. If not specified name of input file
                             will be used.
-        -r <address>        Relocate source. Addjust immediate addresses of these
-                            instructions that use relative addresing using labels.
+        -r <address>        Relocate source. Add just immediate addresses of these
+                            instructions that use relative addressing using labels.
                             You have to specify <address> in hex where the code
                             will be stored. Default value is 0x000000.
         -s <size>           Size of memory, default value is 8. Memory range is
@@ -54,7 +54,7 @@ In that case just compile each file separed and then call:
            --version        Print version number and exit.
 
 This simple tool is used to convert loadable module into ".mif" files for Quartus.
-You can specify size of memory and also base address of memmory. All relative symbols (like jump into
+You can specify size of memory and also base address of memory. All relative symbols (like jump into
 labels) will be recalculated relative to the base address.
 
 ## disassembler
@@ -91,7 +91,7 @@ your code, specify port where MARK-II is connected and wait. MARK-II must be con
 
     Arguments:
         -h --help           Print this help and exit.
-        -p --port           Device where uart0 will be conected. Can be
+        -p --port           Device where uart0 will be connected. Can be
                             /dev/pts/2 for example.
         -r --rom            Filename of file that will be loaded into rom0. Have to
                             be .eif format.
